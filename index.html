@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prototipo: Solitario de Ecuaciones de Física</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <h1>Solitario de Ecuaciones de Física</h1>
+      <p>Arrastra cartas desde el mazo hacia el tablero para construir tu solución.</p>
+    </header>
+
+    <main class="game-layout">
+      <section class="board-area">
+        <article class="situation-card zone">
+          <h2>Carta de situación</h2>
+          <p>
+            <strong>Problema:</strong> Un bloque de 5 kg desciende por una rampa de 10 m con
+            rozamiento despreciable y llega al final con cierta velocidad. Calcula la
+            <strong>velocidad final</strong> usando los datos y ecuaciones disponibles.
+          </p>
+        </article>
+
+        <section class="zones-grid">
+          <div id="data-zone" class="zone drop-zone">
+            <h3>Datos</h3>
+            <p class="hint">Suelta aquí cartas de datos conocidos.</p>
+          </div>
+
+          <div id="phase1-zone" class="zone drop-zone limited" data-limit="3">
+            <h3>Fase 1 · Ecuaciones (máx. 3)</h3>
+            <p class="hint">Obtén un resultado intermedio.</p>
+          </div>
+
+          <div id="intermediate-zone" class="zone drop-zone single-slot" data-limit="1">
+            <h3>Resultado intermedio</h3>
+            <p class="hint">Suelta aquí un resultado o ecuación clave.</p>
+          </div>
+
+          <div id="phase2-zone" class="zone drop-zone limited" data-limit="3">
+            <h3>Fase 2 · Ecuaciones (máx. 3)</h3>
+            <p class="hint">Usa el intermedio para llegar al final.</p>
+          </div>
+
+          <div id="final-zone" class="zone drop-zone single-slot" data-limit="1">
+            <h3>Resultado final</h3>
+            <p class="hint">Objetivo: velocidad final.</p>
+          </div>
+        </section>
+      </section>
+
+      <aside class="deck-area">
+        <h2>Mazo de cartas</h2>
+
+        <div class="subdeck">
+          <h3>Datos de prueba</h3>
+          <div class="cards-stack" id="data-deck">
+            <div class="card data" draggable="true">m = 5 kg</div>
+            <div class="card data" draggable="true">h = 10 m</div>
+            <div class="card data" draggable="true">g = 9.8 m/s²</div>
+            <div class="card data" draggable="true">v₀ = 0 m/s</div>
+          </div>
+        </div>
+
+        <div class="subdeck">
+          <h3>Ecuaciones por tema</h3>
+          <div class="cards-stack" id="equation-deck">
+            <div class="card eq fuerzas" draggable="true">ΣF = m·a</div>
+            <div class="card eq fuerzas" draggable="true">F = m·g</div>
+
+            <div class="card eq mov1d" draggable="true">v = v₀ + a·t</div>
+            <div class="card eq mov1d" draggable="true">v² = v₀² + 2·a·Δx</div>
+
+            <div class="card eq mov2d" draggable="true">x = v₀x·t</div>
+            <div class="card eq mov2d" draggable="true">y = v₀y·t - ½·g·t²</div>
+
+            <div class="card eq energia" draggable="true">Eₘ = K + U</div>
+            <div class="card eq energia" draggable="true">m·g·h = ½·m·v²</div>
+
+            <div class="card eq impulso" draggable="true">I = Δp</div>
+            <div class="card eq impulso" draggable="true">p = m·v</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

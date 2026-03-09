@@ -1,0 +1,157 @@
+:root {
+  --bg: #0d5c3f;
+  --felt-shadow: #09442f;
+  --panel: #f3f6fa;
+  --zone: #ffffff;
+  --text: #1a1f2b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(circle at top, #177b56 0%, var(--bg) 55%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.top-bar {
+  padding: 1rem 1.5rem;
+  color: #eefaf5;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.top-bar h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.6rem;
+}
+
+.top-bar p {
+  margin: 0;
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+  padding: 0 1.5rem 1.5rem;
+}
+
+.board-area,
+.deck-area {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.18), 0 8px 20px rgba(0, 0, 0, 0.2);
+  padding: 1rem;
+}
+
+.zones-grid {
+  margin-top: 0.8rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.zone {
+  background: var(--zone);
+  border-radius: 12px;
+  padding: 0.75rem;
+  min-height: 120px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.situation-card {
+  border: 2px solid #3552a1;
+  background: linear-gradient(180deg, #fbfdff 0%, #eff4ff 100%);
+}
+
+.zone h3,
+.zone h2 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #5c667a;
+}
+
+.drop-zone {
+  border: 2px dashed #b7c0d3;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.drop-zone.drag-over {
+  border-color: #2f71ff;
+  transform: translateY(-1px);
+}
+
+.deck-area h2,
+.deck-area h3 {
+  color: #eaf6ef;
+  margin: 0 0 0.6rem;
+}
+
+.cards-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.card {
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  min-width: 120px;
+  background: #fff;
+  border: 1px solid #c7cedd;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.13);
+  cursor: grab;
+  user-select: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+.card.data {
+  background: #f6f7fb;
+}
+
+.fuerzas {
+  border-left: 8px solid #2c6cf3;
+}
+
+.mov1d {
+  border-left: 8px solid #26a96b;
+}
+
+.mov2d {
+  border-left: 8px solid #f3c327;
+}
+
+.energia {
+  border-left: 8px solid #d64545;
+}
+
+.impulso {
+  border-left: 8px solid #8646db;
+}
+
+.zone .card {
+  margin: 0.35rem 0.35rem 0 0;
+}
+
+@media (max-width: 980px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+}
